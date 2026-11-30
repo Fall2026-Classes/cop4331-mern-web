@@ -1,6 +1,9 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
+const fs = require('fs');
+const swaggerUi = require('swagger-ui-express');
+const YAML = require('yaml');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -12,6 +15,10 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   res.json({ status: 'API is running perfectly!', database: mongoose.connection.readyState === 1 ? 'Connected' : 'Disconnected' });
 });
+
+// API docs (Swagger UI) at /api-docs, generated from openapi.yaml
+const openApiSpec = YAML.parse(fs.readFileSync(path.join(__dirname, 'openapi.yaml'), 'utf8'));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
 // Serve compiled React frontend files in production
 const clientBuildPath = path.join(__dirname, '../client/dist');
