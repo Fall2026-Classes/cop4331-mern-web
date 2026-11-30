@@ -23,6 +23,12 @@ To rebuild after making changes:
 docker compose up --build -d
 ```
 
+### API Docs (Swagger UI)
+
+Interactive API docs are served at http://localhost:5000/api-docs. No account or SwaggerHub login is needed: the page is built from `server/openapi.yaml` by the `swagger-ui-express` package. Update that file when API routes change.
+
+To try a review endpoint, call `POST /api/auth/login`, copy the `token` from the response, click **Authorize**, and paste it in.
+
 ### Git Workflow for the Repo
 
 Please **do not push directly to `main`**. `main` is protected and changes need to go through a PR.
